@@ -47,11 +47,11 @@ urlpatterns = [
         include("employees.api.TDS_urls"),
     ),
     path(
-        "api/v1/esic-forms/",
+        "api/v1/form-A/",
         include("employees.api.ESIC_urls"),
     ),
     path(
-        "api/v1/epf-forms/",
+        "api/v1/form-5/",
         include("employees.api.EPF_urls"),
     ),
     path('swagger/', schema_view.with_ui('swagger', cache_timeout=0), name='schema-swagger-ui'),
