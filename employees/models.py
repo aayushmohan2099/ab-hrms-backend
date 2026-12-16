@@ -257,3 +257,103 @@ class TDSForm(SoftDeleteMixin):
 
     def __str__(self):
         return f"{self.employee.employee_code} - TDS {self.financial_year} {self.quarter}"
+
+class EPFForm(SoftDeleteMixin):
+    """
+    Stores quarterly EPF Forms (PDFs) uploaded by the Admin.
+    Employees can only view and download their own records.
+    """
+    MONTH_CHOICES = (
+        ("M1", "January"),
+        ("M2", "February"),
+        ("M3", "March"),
+        ("M4", "April"),
+        ("M5", "May"),
+        ("M6", "June"),
+        ("M7", "July"),
+        ("M8", "August"),
+        ("M9", "September"),
+        ("M10", "October"),
+        ("M11", "November"),
+        ("M12", "December"),
+    )
+
+    employee = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.CASCADE,
+        related_name="epf_forms",
+        db_column="user_id"
+    )
+    financial_year = models.CharField(
+        max_length=9, 
+        help_text="e.g., 2025-2026",
+        db_column="financial_year"
+    )
+    month = models.CharField(
+        max_length=50, 
+        choices=MONTH_CHOICES,
+        db_column="month"
+    )
+    form_pdf = models.FileField(
+        upload_to="epf_forms/%Y/",
+        db_column="form_pdf"
+    )
+
+    class Meta:
+        db_table = "epf_forms"
+        ordering = ["-created_at"]
+        # Prevents admin from accidentally uploading duplicate forms for the same month
+        unique_together = ["employee", "financial_year", "month"]
+
+    def __str__(self):
+        return f"{self.employee.employee_code} - EPF {self.financial_year} {self.month}"
+
+class ESICForm(SoftDeleteMixin):
+    """
+    Stores quarterly ESIC Forms (PDFs) uploaded by the Admin.
+    Employees can only view and download their own records.
+    """
+    MONTH_CHOICES = (
+        ("M1", "January"),
+        ("M2", "February"),
+        ("M3", "March"),
+        ("M4", "April"),
+        ("M5", "May"),
+        ("M6", "June"),
+        ("M7", "July"),
+        ("M8", "August"),
+        ("M9", "September"),
+        ("M10", "October"),
+        ("M11", "November"),
+        ("M12", "December"),
+    )
+
+    employee = models.ForeignKey(
+        "accounts.User",
+        on_delete=models.CASCADE,
+        related_name="esic_forms",
+        db_column="user_id"
+    )
+    financial_year = models.CharField(
+        max_length=9, 
+        help_text="e.g., 2025-2026",
+        db_column="financial_year"
+    )
+    month = models.CharField(
+        max_length=50, 
+        choices=MONTH_CHOICES,
+        db_column="month"
+    )
+    form_pdf = models.FileField(
+        upload_to="esic_forms/%Y/",
+        db_column="form_pdf"
+    )
+
+    class Meta:
+        db_table = "esic_forms"
+        ordering = ["-created_at"]
+        # Prevents admin from accidentally uploading duplicate forms for the same month
+        unique_together = ["employee", "financial_year", "month"]
+
+    def __str__(self):
+        return f"{self.employee.employee_code} - ESIC {self.financial_year} {self.month}"            

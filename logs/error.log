@@ -1585,3 +1585,17 @@ Traceback (most recent call last):
   File "/home/th-deploy/ab-hrms/hrms_env/lib/python3.11/site-packages/django/db/models/fields/__init__.py", line 1424, in to_python
     raise exceptions.ValidationError(
 django.core.exceptions.ValidationError: ['“2026-06-31” value has the correct format (YYYY-MM-DD) but it is an invalid date.']
+Internal Server Error: /api/v1/auth/login
+Traceback (most recent call last):
+  File "/home/th-deploy/ab-hrms/hrms_env/lib/python3.11/site-packages/django/core/handlers/exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "/home/th-deploy/ab-hrms/hrms_env/lib/python3.11/site-packages/django/utils/deprecation.py", line 136, in __call__
+    response = self.process_response(request, response)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/th-deploy/ab-hrms/hrms_env/lib/python3.11/site-packages/django/middleware/common.py", line 108, in process_response
+    return self.response_redirect_class(self.get_full_path_with_slash(request))
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/th-deploy/ab-hrms/hrms_env/lib/python3.11/site-packages/django/middleware/common.py", line 87, in get_full_path_with_slash
+    raise RuntimeError(
+RuntimeError: You called this URL via POST, but the URL doesn't end in a slash and you have APPEND_SLASH set. Django can't redirect to the slash URL while maintaining POST data. Change your form to point to 66.116.207.88/api/v1/auth/login/ (note the trailing slash), or set APPEND_SLASH=False in your Django settings.
